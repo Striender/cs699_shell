@@ -130,10 +130,7 @@ int main(int argc, char* argv[]) {
 
 	while(1) {			
 		reap_background_processes(z_pid, &back_process); // Function to reap zombie processes
-		
-
-
-		
+	
 		bzero(line, sizeof(line));//set a block of memory to zero
 		count = 0;
 		k=0;
@@ -151,9 +148,9 @@ int main(int argc, char* argv[]) {
 
 		scanf("%[^\n]", line);
 		getchar();
-
-		//printf("Command entered: %s (remove this debug output later)\n", line);
 		/* END: TAKING INPUT */
+
+
 
 		line[strlen(line)] = '\n'; //terminate with new line
 		tokens = tokenize(line);	
@@ -163,8 +160,8 @@ int main(int argc, char* argv[]) {
 	    while(tokens[0] == " "){
 		    printf("$ ");
 	    }
+
 		//finding the number of tokens
-	   
 		while (tokens[count] != NULL) {
 			count++;
 		}
@@ -315,10 +312,6 @@ int main(int argc, char* argv[]) {
 				
 		}
 
-		
-
-		
-
 	   //implementation of "cd" command`
 		if(strcmp(tokens[0], "cd") == 0) {
 			if(chdir(tokens[1]) != 0) {
@@ -364,20 +357,17 @@ int main(int argc, char* argv[]) {
     	            continue; 
     	    }else{
 					
-					cur_for_ch_pid = pid;
-    	            int status;
-    	            waitpid(pid, &status, 0);
-
-					if (WIFEXITED(status)) {
-    	                     printf("EXITSTATUS: %d\n", WEXITSTATUS(status));
-    	             } else {
-    	                     printf("Command terminated abnormally.\n");
-    	             }
+				cur_for_ch_pid = pid;
+			    int status;
+			    waitpid(pid, &status, 0);			
+				if (WIFEXITED(status)) {
+			            printf("EXITSTATUS: %d\n", WEXITSTATUS(status));
+			    } else {
+			            printf("Command terminated abnormally.\n");
+			    }
 
     	    }
 		}
-
-
 	
 	/*
 		for(i=0;tokens[i]!=NULL;i++){
